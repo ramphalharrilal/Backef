@@ -47,11 +47,12 @@ jobs:
             '/insights/who-can-access-your-security-cameras/',
             '/insights/who-controls-your-business-website/',
             '/media-kit/','/nonprofit-web-design/',
+            '/locations/','/locations/texas/','/locations/florida/','/locations/california/',
             '/privacy/','/remote-tech-support/','/small-business-websites/',
             '/thank-you/','/web-design/','/website-maintenance/',
             '/work/','/work/gaining-ground-youth-services/','/work/kenswick-meadows/'
           ];
-          const screenshots=new Set(['/','/advice/','/business-support/','/card/','/insights/','/media-kit/','/privacy/','/remote-tech-support/','/small-business-websites/','/thank-you/','/web-design/','/work/']);
+          const screenshots=new Set(['/','/advice/','/business-support/','/card/','/insights/','/media-kit/','/privacy/','/remote-tech-support/','/small-business-websites/','/thank-you/','/web-design/','/work/','/locations/','/locations/texas/','/locations/florida/','/locations/california/']);
           const report={meta:{routes:routes.length,viewports:[1440,390]},checks:[],failures:[],warnings:[]};
           const safeName=path=>path==='/'?'home':path.replaceAll('/','-').replace(/^-|-$/g,'');
           (async()=>{
@@ -83,7 +84,7 @@ jobs:
                     h1Text:h1?.innerText.trim().slice(0,120) ?? '',
                     h1Font:h1?getComputedStyle(h1).fontFamily:null,
                     h1Visible:rect?rect.width>0&&rect.height>0:false,
-                    studioCSS:[...document.styleSheets].some(s=>s.href?.includes(card?'card-experience.css':'sitewide-studio.css')),
+                    studioCSS:[...document.styleSheets].some(s=>s.href?.includes(card?'card-experience.css':home?'home.bundle.css':'sitewide-studio.css') && (()=>{try{return s.cssRules.length>0}catch{return false}})()),
                     header:!!header,headerContact:[...(header?.querySelectorAll('a.szx-contact')||[])].some(a=>{const u=new URL(a.href);return u.pathname==='/'&&u.hash==='#contact'}),
                     footerSocial:!!social,
                     social:found(/trustpilot\.com\/review\/withszara\.com/)&&found(/facebook\.com\/share\/1Hdv1mRW9S/)&&found(/tiktok\.com\/@with_szara/),
