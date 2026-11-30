@@ -66,7 +66,7 @@ jobs:
                   scrollWidth:document.documentElement.scrollWidth,
                   viewport:innerWidth,
                   heroHeight:hero?.getBoundingClientRect().height,
-                  heroBackgrounds:[...document.querySelectorAll('.sz-panorama .sz-photo-day,.sz-panorama .sz-photo-night')].map(im=>({src:im.currentSrc,ok:im.complete&&im.naturalWidth>0,w:im.naturalWidth})),
+                  heroBackgrounds:[...document.querySelectorAll('.sz-panorama .sz-photo-'+document.body.dataset.houstonTime)].map(im=>({src:im.currentSrc,ok:im.complete&&im.naturalWidth>0,w:im.naturalWidth})),
                   stylesheets:[...document.styleSheets].map(s=>s.href).filter(Boolean),
                   nav:document.querySelector('.sz-studio-header')?.getBoundingClientRect().height,
                   form:!!document.querySelector('form#szara-enquiry'),
@@ -135,6 +135,7 @@ jobs:
                 await page.reload({waitUntil:'domcontentloaded'});
                 await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
                 assert.equal(await page.locator('body').getAttribute('data-houston-time'),'night','Nighttime follows Houston solar position');
+                await page.waitForFunction(()=>{const im=document.querySelector('.sz-panorama .sz-photo-night');return im?.complete&&im.naturalWidth>0;});
                 const skyChart=page.locator('[data-houston-live-sky]');
                 await page.waitForFunction(()=>document.querySelector('[data-houston-live-sky]')?.dataset.ready==='true');
                 assert.equal(await skyChart.locator('svg circle').count()>8,true,'Real sky chart needs plotted stars');
@@ -189,13 +190,33 @@ jobs:
                 await menu.getByText('Services',{exact:true}).click();
                 await page.waitForURL('**/#service-options');
               }
-              const broken=await page.locator('a[href^="#"]').evaluateAll(links=>links.filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash));
+              // Inspect resolved same-document links; empty fragments are valid top-of-page navigation.
+              const broken=await page.evaluate(()=>{
+                const here=new URL(location.href);
+                return Array.from(document.querySelectorAll('a[href]')).flatMap(a=>{
+                  const raw=a.getAttribute('href');
+                  let target;
+                  try{target=new URL(raw,here);}catch{return [{href:raw,reason:'invalid URL'}];}
+                  if(target.origin!==here.origin||target.pathname!==here.pathname||target.search!==here.search||!target.hash||target.hash==='#')return [];
+                  let id;
+                  try{id=decodeURIComponent(target.hash.slice(1));}catch{return [{href:raw,reason:'invalid fragment encoding'}];}
+                  return document.getElementById(id)||Array.from(document.getElementsByName(id)).some(el=>el.tagName==='A')?[]:[{href:raw,text:a.textContent.trim().slice(0,80),target:id}];
+                });
+              });
+              console.log('SAME-PAGE LINK DIAGNOSTIC',JSON.stringify(broken));
               assert.deepEqual(broken,[]);
               // Lazy photos outside the viewport may legitimately remain unloaded.
               // Eager hero images are checked separately above and here.
-              const assets=await page.locator('main img').evaluateAll(imgs=>
-                imgs.filter(im=>im.loading!=='lazy' && (!im.complete||!im.naturalWidth))
-                  .map(im=>im.src));
+              const assets=await page.locator('main img').evaluateAll(imgs=>{
+                const mode=document.body.dataset.houstonTime;
+                return imgs.filter(im=>{
+                  const opposite=mode==='day'?'night':'day';
+                  const intentional=im.classList.contains('sz-photo-'+opposite)
+                    && im.closest('.sz-houston-photo-pair') && !!im.dataset.src
+                    && !im.getAttribute('src');
+                  return im.loading!=='lazy'&&!intentional&&(!im.complete||!im.naturalWidth);
+                }).map(im=>({src:im.getAttribute('src'),deferred:im.dataset.src||null,classes:im.className}));
+              });
               assert.deepEqual(assets,[]);
               const form=page.locator('#szara-enquiry');
               assert.equal(await form.evaluate(f=>f.checkValidity()),false);
@@ -231,7 +252,7 @@ jobs:
               if(!top.form)report.failures.push(label+': contact form missing');
               if(top.h1!==1)report.failures.push(label+': H1 count '+top.h1);
               if(top.journeyCount!==3)report.failures.push(label+': journey scenes '+top.journeyCount);
-              if(top.heroBackgrounds.some(x=>!x.ok))report.failures.push(label+': missing hero image '+JSON.stringify(top.heroBackgrounds));
+              if(!top.heroBackgrounds.length||top.heroBackgrounds.some(x=>!x.ok))report.failures.push(label+': missing hero image '+JSON.stringify(top.heroBackgrounds));
               if(errs.length)report.failures.push({label,errs:errs.slice(0,15)});
               await page.close();
             }
