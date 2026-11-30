@@ -189,7 +189,7 @@ jobs:
                 await menu.getByText('Services',{exact:true}).click();
                 await page.waitForURL('**/#service-options');
               }
-              const broken=await page.locator('a[href^="#"]').evaluateAll(links=>links.filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash));
+              const broken=await page.locator('a[href^="#"]').evaluateAll(links=>links.map(a=>a.getAttribute('href')).filter(href=>href!=='#'&&!document.getElementById(decodeURIComponent(href.slice(1)))));
               assert.deepEqual(broken,[]);
               // Lazy photos outside the viewport may legitimately remain unloaded.
               // Eager hero images are checked separately above and here.
