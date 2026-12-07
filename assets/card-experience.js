@@ -35,10 +35,20 @@
     const fallback=document.querySelector('[data-card-share-fallback]');
     if(!button||!status||!fallback)return;
     const link='https://withszara.com/card/';
+    const shareData = {title:'SZARA business card',url:link};
     button.addEventListener('click',async()=>{
-      // Clipboard first: native share sheets can remain unresolved on desktop.
-      // The button must always provide immediate, usable feedback.
-      status.textContent='Preparing card link...';
+      status.textContent='';
+      fallback.hidden=true;
+      if(typeof navigator.share==='function'){
+        try{
+          if(typeof navigator.canShare!=='function'||navigator.canShare(shareData)){
+            await navigator.share(shareData);
+            return;
+          }
+        }catch(error){
+          if(error?.name==='AbortError')return;
+        }
+      }
       if(navigator.clipboard?.writeText && window.isSecureContext){
         try{
           await navigator.clipboard.writeText(link);
