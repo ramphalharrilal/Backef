@@ -39,11 +39,26 @@ nav{display:flex;flex-wrap:wrap;gap:.8rem 1.35rem;align-items:center}
 .fees,.notice{color:var(--muted)}
 ol{margin:.8rem 0 0;padding-inline-start:1.4rem}
 li+li{margin-top:.5rem}
+
+.brand img{display:block;width:155px;max-width:100%;height:auto}
+header .brand{flex:0 1 155px}
+.request-actions{display:flex;gap:.7rem 1rem;flex-wrap:wrap;align-items:center}
+#questionnaire{scroll-margin-top:1rem}
+.request-form{margin-top:1.1rem;max-width:38rem;background:#fffefa;border:1px solid var(--line);border-radius:.8rem;padding:clamp(1rem,4vw,1.7rem)}
+.request-grid{display:grid;gap:.9rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.request-form label{display:block;font-weight:650;margin-bottom:.3rem}
+.request-form input:not([type=hidden]),.request-form select{width:100%;font:inherit;color:var(--ink);background:white;border:1px solid #9d8a8f;border-radius:.35rem;padding:.55rem .65rem}
+.request-form input:focus-visible,.request-form select:focus-visible,.request-form button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.request-form button{display:inline-block;min-height:44px;border:0;padding:.65rem 1rem;font:inherit;font-weight:650;cursor:pointer}
+.request-form button:disabled{opacity:.65;cursor:default}
+.form-note{font-size:.92rem;color:var(--muted);margin:.9rem 0}
+.form-status:not(:empty){margin-top:.7rem;font-weight:650}
+@media(max-width:34rem){.request-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="/">SZARA</a><a href="/">Back to homepage</a></nav></header>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="/"><img src="/assets/szara-wordmark.svg" alt="With SZARA" width="155" height="20"></a><a href="/">Back to homepage</a></nav></header>
 <main class="wrap" id="main">
 <p class="kicker">For creators</p>
 <h1>U.S. Copyright Registration Support</h1>
@@ -51,7 +66,7 @@ li+li{margin-top:.5rem}
 <div class="facts">
 <p class="price"><strong>$114 USD</strong> for one straightforward application</p>
 <p class="fees">The U.S. Copyright Office’s filing fee is separate. Any applicable sales tax on our service is separate. We’ll confirm the scope and price before you commit.</p>
-<p><!--email_off--><a class="quote cta" href="mailto:hello@withszara.com?subject=Copyright%20registration%20questionnaire">Email me the questionnaire</a><!--/email_off--></p>
+<p class="request-actions"><a class="quote cta" href="#questionnaire">Get my questionnaire</a><!--email_off--><a href="mailto:hello@withszara.com?subject=Copyright%20registration%20questionnaire">Prefer email?</a><!--/email_off--></p>
 <section aria-labelledby="works">
 <h2 id="works">What are you registering?</h2>
 <p>Tell us what you’ve made: a book or other writing, photographs, illustrations or other artwork, music, a video, or eligible website content or software. For collections or more involved applications, we’ll confirm whether we can help before quoting.</p>
@@ -64,6 +79,25 @@ li+li{margin-top:.5rem}
 <li><strong>We submit it for you.</strong> SZARA submits the approved application to the <a href="https://www.copyright.gov/registration/">U.S. Copyright Office</a> and sends you the filing confirmation.</li>
 </ol>
 </section>
+<section id="questionnaire" aria-labelledby="questionnaire-title">
+<h2 id="questionnaire-title">Request the questionnaire</h2>
+<p>Tell us where to send it. Please don’t send a copy of your work or any payment details here.</p>
+<form class="request-form" id="copyright-questionnaire" action="https://formspree.io/f/xvkgydqn" method="post" aria-describedby="questionnaire-privacy">
+<input type="hidden" name="_subject" value="SZARA: Copyright questionnaire request">
+<input type="hidden" name="service" value="Copyright registration support">
+<input type="hidden" name="message" value="Please send me the copyright registration questionnaire.">
+<input type="hidden" name="enquiry_page" value="/copyright-registration/">
+<div hidden><label for="request-website">Leave this field blank</label><input id="request-website" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+<div class="request-grid">
+<div><label for="request-name">Your name</label><input id="request-name" name="name" autocomplete="name" maxlength="100" required></div>
+<div><label for="request-email">Your email</label><input id="request-email" name="email" type="email" autocomplete="email" maxlength="200" required></div>
+<div><label for="request-work">Type of work (optional)</label><select id="request-work" name="work_type"><option value="">Choose one</option><option>Book or other writing</option><option>Photography or artwork</option><option>Music or sound recording</option><option>Film or video</option><option>Website content or software</option><option>Something else / not sure</option></select></div>
+</div>
+<p class="form-note" id="questionnaire-privacy">SZARA receives this request through Formspree so we can reply. <a href="/privacy/">How we handle enquiries</a>.</p>
+<button class="quote" type="submit">Send my request</button>
+<p class="form-status" role="status" aria-live="polite"></p>
+</form>
+</section>
 <section aria-labelledby="limits">
 <h2 id="limits">What this service covers</h2>
 <p class="notice">SZARA provides administrative support, not legal advice. We don’t determine ownership, resolve disputes, or guarantee registration. If you’re unsure who owns the work or whose name belongs on the application, speak with a copyright attorney before filing.</p>
@@ -71,5 +105,32 @@ li+li{margin-top:.5rem}
 </div>
 </main>
 <footer><nav class="wrap" aria-label="Footer navigation"><a href="/">SZARA home</a><a href="/about/">About SZARA</a><a href="/privacy/">Privacy</a></nav></footer>
+<script>
+(() => {
+  const form = document.getElementById('copyright-questionnaire');
+  const submit = form.querySelector('button[type="submit"]');
+  const status = form.querySelector('.form-status');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (submit.disabled) return;
+    submit.disabled = true;
+    status.textContent = 'Sending your request…';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
+      });
+      if (!response.ok || !response.headers.get('Content-Type')?.includes('application/json')) throw new Error('Request not accepted');
+      const result = await response.json();
+      if (!result || result.ok === false || result.errors?.length) throw new Error('Request not accepted');
+      form.reset();
+      status.textContent = 'Request sent. Look out for the questionnaire in your inbox.';
+    } catch {
+      status.textContent = 'We couldn’t confirm that your request was sent. Please try again or use the email link above.';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>
