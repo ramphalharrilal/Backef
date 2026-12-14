@@ -5,6 +5,7 @@
   const session='szara-session-market',override='szara-us-preview';
   const read=k=>{try{return sessionStorage.getItem(k)}catch{return null}};
   const write=(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}};
+  document.querySelectorAll('.szx-strap').forEach(el=>{if(/HOUSTON.*NATIONWIDE/i.test(el.textContent))el.textContent='HOUSTON, TEXAS · DESIGN & TECHNOLOGY WORLDWIDE';});
   const path=location.pathname;
   const ttPage=path==='/tt'||path.startsWith('/tt/');
   const entries={'/':'/tt/','/card/':'/tt/card/','/card':'/tt/card/','/ecommerce/':'/tt/ecommerce/','/ecommerce':'/tt/ecommerce/'};
