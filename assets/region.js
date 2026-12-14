@@ -1,22 +1,27 @@
-/* Region-aware entry links and shared navigation; no IP or precise location is retained. */
+/* Country-based market selection: Trinidad & Tobago only; international default is US.
+   Direct localized URLs remain accessible for indexing and deliberate review. */
 (() => {
   if(window.__szaraRegionLoaded)return;window.__szaraRegionLoaded=true;
-  const key='szara-market', session='szara-session-market';
-  const read=(store,k)=>{try{return window[store].getItem(k)}catch{return null}};
-  const write=(store,k,v)=>{try{window[store].setItem(k,v)}catch{}};
-  const pref=()=>read('localStorage',key);
+  const session='szara-session-market',override='szara-us-preview';
+  const read=k=>{try{return sessionStorage.getItem(k)}catch{return null}};
+  const write=(k,v)=>{try{sessionStorage.setItem(k,v)}catch{}};
   const path=location.pathname;
   const ttPage=path==='/tt'||path.startsWith('/tt/');
-  const entry=path==='/'||path==='/card/'||path==='/card';
+  const entries={'/':'/tt/','/card/':'/tt/card/','/card':'/tt/card/','/ecommerce/':'/tt/ecommerce/','/ecommerce':'/tt/ecommerce/'};
   const shared=/^\/(work|insights|advice|about|thank-you|privacy|labs)(\/|$)/.test(path);
-  const local=()=>ttPage||(read('sessionStorage',session)||pref())==='TT';
+  const preview=new URLSearchParams(location.search).get('market')==='US';
+  if(preview)write(override,'1');
   document.addEventListener('click',e=>{
     const link=e.target.closest?.('[data-sz-region]');
-    if(link){const value=link.dataset.szRegion;write('localStorage',key,value);write('sessionStorage',session,value)}
+    if(!link)return;
+    if(link.dataset.szRegion==='US'){
+      write(override,'1');write(session,'US');
+      const dest=new URL(link.href,location.href);dest.searchParams.set('market','US');link.href=dest.href;
+    }else{write(override,'0');}
   });
   const adapt=()=>{
-    if(!shared||!local())return;
-    document.querySelectorAll('.szx-strap').forEach(el=>{if(/HOUSTON|NATIONWIDE|UNITED STATES/i.test(el.textContent))el.textContent='TRINIDAD & TOBAGO · DESIGN & TECHNOLOGY'});
+    if(!shared)return;
+    document.querySelectorAll('.szx-strap').forEach(el=>{if(/HOUSTON|WORLDWIDE|NATIONWIDE|UNITED STATES/i.test(el.textContent))el.textContent='TRINIDAD & TOBAGO · DESIGN & TECHNOLOGY'});
     const map={'/':'/tt/','/web-design/':'/tt/#pricing','/small-business-websites/':'/tt/#pricing','/quick-fixes/':'/tt/#pricing','/website-maintenance/':'/tt/#pricing','/business-support/':'/tt/#pricing','/remote-tech-support/':'/tt/#pricing','/nonprofit-web-design/':'/tt/#pricing','/hoa-website-design/':'/tt/#pricing','/home-care-website-design/':'/tt/#pricing','/ecommerce/':'/tt/ecommerce/','/card/':'/tt/card/','/pay/':'/tt/#contact'};
     document.querySelectorAll('a[href]:not([data-sz-region])').forEach(a=>{
       const u=new URL(a.href,location.href);
@@ -27,14 +32,15 @@
       if(u.pathname==='/pay/')a.textContent='Payment enquiries';
     });
   };
-  if(ttPage){write('sessionStorage',session,'TT');return}
-  const go=()=>{if(entry)location.replace((path==='/'?'/tt/':'/tt/card/')+location.search+location.hash);else adapt()};
-  if(shared&&read('sessionStorage',session)==='TT'){adapt();return}
-  if(pref()==='US'){write('sessionStorage',session,'US');return}
-  if(pref()==='TT'||read('sessionStorage',session)==='TT'){go();return}
-  if(!entry&&!shared){if(path==='/ecommerce/')write('sessionStorage',session,'US');return;}
+  if(ttPage){write(session,'TT');write(override,'0');return;}
+  if(!entries[path]&&!shared){write(session,'US');return;}
+  // Check current country, not an old saved market from a previous trip.
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),1600);
+  write(session,'US');
   fetch('/cdn-cgi/trace',{cache:'no-store',credentials:'same-origin',signal:controller.signal})
-    .then(r=>r.ok?r.text():'').then(t=>{if(/^loc=TT\r?$/m.test(t)&&pref()!=='US'){write('sessionStorage',session,'TT');go()}})
-    .catch(()=>{}).finally(()=>clearTimeout(timer));
+    .then(r=>r.ok?r.text():'').then(t=>{
+      if(!/^loc=TT\r?$/m.test(t)||preview||read(override)==='1')return;
+      write(session,'TT');
+      if(entries[path])location.replace(entries[path]+location.search+location.hash);else adapt();
+    }).catch(()=>{}).finally(()=>clearTimeout(timer));
 })();
