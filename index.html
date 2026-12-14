@@ -43,50 +43,48 @@
     return sunAltitudeDegrees(date) > -0.833 ? 'day' : 'night';
   }
 
-  // Small phones use the existing compact skyline; larger screens retain responsive candidates.
+  // Match image resolution to screen size, without upscaling the mobile photograph.
   const compactSkyline = matchMedia('(max-width: 480px)');
-  function skylineSrc(src) {
-    return compactSkyline.matches ? src.replace('-1920.webp', '-960.webp') : src;
+  const desktopSkyline = matchMedia('(min-width: 721px)');
+  const originals = {day:"https://upload.wikimedia.org/wikipedia/commons/6/62/Downtown_Houston%2C_TX_Skyline_-_2018.jpg",night:"https://upload.wikimedia.org/wikipedia/commons/1/12/Downtown_Houston_Skyline_Night.JPG"};
+  function fallbackSrc(scene) {
+    return '/assets/houston-'+scene+(compactSkyline.matches?'-960.webp':'-1920.webp');
   }
-
+  function skylineSrc(scene) {return desktopSkyline.matches ? originals[scene] : fallbackSrc(scene);}
   function loadScene(scene) {
-    document.querySelectorAll('.sz-photo-' + scene + '[data-src]').forEach(img => {
-      img.sizes = img.dataset.sizes || '100vw';
-      img.srcset = compactSkyline.matches ? skylineSrc(img.dataset.src) : img.dataset.srcset;
-      img.src = skylineSrc(img.dataset.src);
-      img.dataset.skylineLoaded = 'true';
+    document.querySelectorAll('.sz-photo-' + scene + '[data-src], .sz-photo-' + scene + '[data-skyline-loaded]').forEach(img => {
+      const desired=skylineSrc(scene);
+      if(img.dataset.skylineRequested===desired)return;
+      img.dataset.skylineRequested=desired;
+      img.removeAttribute('srcset');
+      img.referrerPolicy='no-referrer';
+      img.onerror=()=>{
+        img.onerror=null;
+        const fallback=fallbackSrc(scene);
+        if(fallback!==desired)img.src=fallback;
+        
+      };
+      img.src=desired;
+      img.dataset.skylineLoaded='true';
       delete img.dataset.src;
     });
   }
-
   function applyLighting() {
-    const scene = currentHoustonScene();
+    const scene=currentHoustonScene();
     loadScene(scene);
-    if (document.body) document.body.dataset.houstonTime = scene;
+    if(document.body)document.body.dataset.houstonTime=scene;
   }
-
-  const scene = currentHoustonScene();
-  const preload = document.createElement('link');
-  preload.rel = 'preload';
-  preload.as = 'image';
-  preload.href = skylineSrc('/assets/houston-' + scene + '-1920.webp');
-  if (!compactSkyline.matches) {
-    preload.imageSrcset = '/assets/houston-' + scene + '-960.webp 960w, /assets/houston-' + scene + '-1920.webp 1920w';
-    preload.imageSizes = '100vw';
-  }
-  preload.fetchPriority = 'high';
+  const scene=currentHoustonScene();
+  const preload=document.createElement('link');
+  preload.rel='preload';preload.as='image';
+  preload.href=skylineSrc(scene);
+  preload.referrerPolicy='no-referrer';preload.fetchPriority='high';
   document.head.append(preload);
-  window.szaraApplyHoustonLighting = applyLighting;
-  document.addEventListener('DOMContentLoaded', applyLighting, {once: true});
-  addEventListener('pageshow', applyLighting);
-  compactSkyline.addEventListener('change', () => {
-    const current = currentHoustonScene();
-    document.querySelectorAll('.sz-photo-' + current + '[data-skyline-loaded]').forEach(img => {
-      const full = '/assets/houston-' + current + '-1920.webp';
-      img.srcset = compactSkyline.matches ? skylineSrc(full) : img.dataset.srcset;
-      img.src = skylineSrc(full);
-    });
-  });
+  window.szaraApplyHoustonLighting=applyLighting;
+  document.addEventListener('DOMContentLoaded',applyLighting,{once:true});
+  addEventListener('pageshow',applyLighting);
+  compactSkyline.addEventListener('change',applyLighting);
+  desktopSkyline.addEventListener('change',applyLighting);
   setInterval(applyLighting, 60000);
   applyLighting();
 })();
