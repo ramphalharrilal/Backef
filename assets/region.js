@@ -9,13 +9,14 @@
   const ttPage=path==='/tt'||path.startsWith('/tt/');
   const entry=path==='/'||path==='/card/'||path==='/card';
   const shared=/^\/(work|insights|advice|about|thank-you|privacy|labs)(\/|$)/.test(path);
-  const local=()=>ttPage||pref()==='TT'||(!pref()&&read('sessionStorage',session)==='TT');
+  const local=()=>ttPage||(read('sessionStorage',session)||pref())==='TT';
   document.addEventListener('click',e=>{
     const link=e.target.closest?.('[data-sz-region]');
     if(link){const value=link.dataset.szRegion;write('localStorage',key,value);write('sessionStorage',session,value)}
   });
   const adapt=()=>{
     if(!shared||!local())return;
+    document.querySelectorAll('.szx-strap').forEach(el=>{if(/HOUSTON|NATIONWIDE|UNITED STATES/i.test(el.textContent))el.textContent='TRINIDAD & TOBAGO · DESIGN & TECHNOLOGY'});
     const map={'/':'/tt/','/web-design/':'/tt/#pricing','/small-business-websites/':'/tt/#pricing','/quick-fixes/':'/tt/#pricing','/website-maintenance/':'/tt/#pricing','/business-support/':'/tt/#pricing','/remote-tech-support/':'/tt/#pricing','/nonprofit-web-design/':'/tt/#pricing','/hoa-website-design/':'/tt/#pricing','/home-care-website-design/':'/tt/#pricing','/ecommerce/':'/tt/ecommerce/','/card/':'/tt/card/','/pay/':'/tt/#contact'};
     document.querySelectorAll('a[href]:not([data-sz-region])').forEach(a=>{
       const u=new URL(a.href,location.href);
@@ -28,9 +29,10 @@
   };
   if(ttPage){write('sessionStorage',session,'TT');return}
   const go=()=>{if(entry)location.replace((path==='/'?'/tt/':'/tt/card/')+location.search+location.hash);else adapt()};
+  if(shared&&read('sessionStorage',session)==='TT'){adapt();return}
   if(pref()==='US'){write('sessionStorage',session,'US');return}
   if(pref()==='TT'||read('sessionStorage',session)==='TT'){go();return}
-  if(!entry&&!shared)return;
+  if(!entry&&!shared){if(path==='/ecommerce/')write('sessionStorage',session,'US');return;}
   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),1600);
   fetch('/cdn-cgi/trace',{cache:'no-store',credentials:'same-origin',signal:controller.signal})
     .then(r=>r.ok?r.text():'').then(t=>{if(/^loc=TT\r?$/m.test(t)&&pref()!=='US'){write('sessionStorage',session,'TT');go()}})
