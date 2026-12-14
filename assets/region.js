@@ -1,2 +1,25 @@
-/* Regional selection only; country is read from same-origin Cloudflare trace. No IP is stored or logged. */
-(()=>{const key='szara-market';const get=()=>{try{return localStorage.getItem(key)}catch{return null}};const set=v=>{try{localStorage.setItem(key,v)}catch{}};document.querySelectorAll('[data-sz-region]').forEach(a=>a.addEventListener('click',()=>set(a.dataset.szRegion)));if(location.pathname!=='/'||location.hash||get()==='US')return;if(get()==='TT'){location.replace('/tt/'+location.search);return}const ctrl=new AbortController();const timer=setTimeout(()=>ctrl.abort(),1600);fetch('/cdn-cgi/trace',{cache:'no-store',credentials:'same-origin',signal:ctrl.signal}).then(r=>r.ok?r.text():'').then(t=>{if(/^loc=TT\r?$/m.test(t)&&!get()&&!location.hash){const notice=document.createElement('aside');notice.setAttribute('role','region');notice.setAttribute('aria-label','Regional website selection');notice.className='sz-region-notice';notice.innerHTML='<span>Visiting from Trinidad &amp; Tobago? View local services and TTD prices.</span> <a href="/tt/" data-sz-region="TT">Open Trinidad edition</a> <button type="button">Stay on US site</button>';notice.querySelector('a').addEventListener('click',e=>{e.preventDefault();set('TT');location.assign('/tt/'+location.search)});notice.querySelector('button').addEventListener('click',()=>{set('US');notice.remove()});document.body.prepend(notice);}}).catch(()=>{}).finally(()=>clearTimeout(timer));})();
+/* Country-only regional routing using same-origin Cloudflare trace.
+   Explicit footer selections override detection. No IP is stored. */
+(() => {
+  const key = 'szara-market';
+  const get = () => { try { return localStorage.getItem(key); } catch { return null; } };
+  const set = value => { try { localStorage.setItem(key, value); } catch {} };
+  document.querySelectorAll('[data-sz-region]').forEach(link => {
+    link.addEventListener('click', () => set(link.dataset.szRegion));
+  });
+  // Only the entry homepage is adaptive; explicit regional and deep URLs stay accessible.
+  if (location.pathname !== '/' || location.hash) return;
+  const preference = get();
+  if (preference === 'US') return;
+  const go = () => location.replace('/tt/' + location.search);
+  if (preference === 'TT') { go(); return; }
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 1600);
+  fetch('/cdn-cgi/trace', { cache: 'no-store', credentials: 'same-origin', signal: controller.signal })
+    .then(response => response.ok ? response.text() : '')
+    .then(trace => {
+      if (/^loc=TT\r?$/m.test(trace) && !get() && !location.hash) go();
+    })
+    .catch(() => {})
+    .finally(() => clearTimeout(timeout));
+})();
