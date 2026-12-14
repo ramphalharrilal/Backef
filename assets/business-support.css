@@ -58,13 +58,13 @@
 .bs-sample-table td:last-child{font-weight:700;color:#1e46cd}
 .bs-steps{list-style:none;padding:0;margin:0}
 .bs-steps li{padding:13px 0;border-bottom:1px solid #d6dad4;font-size:15px}
-.bs-steps li:before{content:"→";font:14px Arial,sans-serif;color:var(--muted);margin-right:14px}
+.bs-steps li:before{content:"•";font:14px Arial,sans-serif;color:var(--muted);margin-right:14px}
 .bs-case-link{display:inline-block;margin-top:18px;font-size:13px;font-weight:700}
 .bs-approach-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
 .bs-approach-grid p{font-size:16px;line-height:1.8;color:var(--muted)}
 .bs-approach-grid .bs-checks{border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
 .bs-approach-grid .bs-checks li{border-bottom:1px solid var(--line);padding:16px 0;font-size:15px}
-.bs-approach-grid .bs-checks li:before{content:"↗︎";color:var(--cobalt);margin-right:15px}
+.bs-approach-grid .bs-checks li:before{content:"•";color:var(--cobalt);margin-right:15px}
 .bs-contact{background:var(--cobalt);color:#fffdf8;padding:90px 0}
 .bs-contact .bs-contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:7%;align-items:center}
 .bs-contact h2{font-size:clamp(45px,5vw,70px)}
