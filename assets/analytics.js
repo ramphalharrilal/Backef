@@ -45,7 +45,7 @@
     if (location.pathname==='/thank-you/') {
       try {
         const pending=JSON.parse(sessionStorage.getItem(pendingKey));sessionStorage.removeItem(pendingKey);
-        if(pending && Date.now()-pending.time<1800000 && ['/', '/web-design/', '/small-business-websites/', '/quick-fixes/', '/business-support/', '/remote-tech-support/'].includes(pending.page)) {
+        if(pending && Date.now()-pending.time<1800000 && ['/', '/tt/', '/web-design/', '/small-business-websites/', '/quick-fixes/', '/business-support/', '/remote-tech-support/'].includes(pending.page)) {
           gtag('event','enquiry_returned',{form_page:pending.page});
           // Conversions require a successful Formspree response and prior analytics consent.
           gtag('event','generate_lead',{form_page:pending.page});
@@ -85,3 +85,6 @@
   const choice=read();panel.hidden=!!choice;accepted=choice==='accepted';
   if(accepted)start();else {window['ga-disable-'+id]=true;clearCookies();}
 })();
+
+/* Shared navigation is functional, independent of analytics consent. */
+if(!window.__szaraRegionLoaded&&!document.querySelector('script[src*="/assets/region.js"]')){const regionalScript=document.createElement('script');regionalScript.src='/assets/region.js?v=20261214-regional';document.head.append(regionalScript);}
