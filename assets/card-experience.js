@@ -1,9 +1,10 @@
-/* SZARA digital card / Houston solar sky, no manual switch and no location API. */
+/* SZARA digital card: city-specific solar position, universal share link. */
 (() => {
   const root = document.documentElement;
   const rad = Math.PI / 180;
-  const lat = 29.7604 * rad;
-  const lonWest = 95.3698 * rad;
+  const tt = root.lang === 'en-TT';
+  const lat = (tt ? 10.6573 : 29.7604) * rad;
+  const lonWest = (tt ? 61.518 : 95.3698) * rad;
 
   function altitude(date) {
     const d = date.getTime()/86400000 - 0.5 + 2440588 - 2451545;
