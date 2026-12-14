@@ -104,17 +104,17 @@
   root.innerHTML = `
     <div class="wsz-spotlight" aria-hidden="true"></div>
     <div class="wsz-character" role="button" tabindex="0" aria-label="Tap SZARVIS to talk">
-      <div class="wsz-char-bubble">TAP ME TO TALK 🔊</div>
+      <div class="wsz-char-bubble">Talk to SZARVIS</div>
       <div class="wsz-shadow"></div><div class="wsz-ear"></div><div class="wsz-hat"></div><div class="wsz-head"></div><div class="wsz-body"></div>
       <div class="wsz-arm l"></div><div class="wsz-arm r"></div><div class="wsz-leg l"><i class="wsz-foot"></i></div><div class="wsz-leg r"><i class="wsz-foot"></i></div><div class="wsz-lens"></div>
     </div>
     <button class="wsz-floating" type="button" aria-expanded="false" aria-label="Chat with SZARVIS"><span class="wsz-chat-icon" aria-hidden="true"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.8-3.1A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 11.5h.01M12.5 11.5h.01M16 11.5h.01"/></svg></span></button>
     <section class="wsz-panel" role="dialog" aria-label="SZARVIS website assistant" hidden>
-      <header class="wsz-panel-head"><span class="wsz-panel-icon">✳</span><div><div class="wsz-panel-title">SZARVIS</div><div class="wsz-panel-sub">SZARA SITE GUIDE · TAP 🔊 TO HEAR ME</div></div><div class="wsz-controls"><button class="wsz-control wsz-voice" type="button" aria-label="Hear SZARVIS (tap to enable)" title="Hear SZARVIS (tap to enable)" aria-pressed="false">🔇</button><button class="wsz-control wsz-mic" type="button" aria-label="Ask by voice" title="Ask by voice">🎙</button><button class="wsz-close" type="button" aria-label="Close assistant">×</button></div></header>
-      <div class="wsz-activity"><span class="wsz-dot"></span><span class="wsz-status">Getting oriented…</span></div>
+      <header class="wsz-panel-head"><span class="wsz-panel-icon" aria-hidden="true">S</span><div><div class="wsz-panel-title">SZARVIS</div><div class="wsz-panel-sub">SZARA site guide</div></div><div class="wsz-controls"><button class="wsz-control wsz-voice" type="button" aria-label="Hear SZARVIS (tap to enable)" title="Hear SZARVIS (tap to enable)" aria-pressed="false">Sound</button><button class="wsz-control wsz-mic" type="button" aria-label="Ask by voice" title="Ask by voice">Mic</button><button class="wsz-close" type="button" aria-label="Close assistant">×</button></div></header>
+      <div class="wsz-activity"><span class="wsz-dot"></span><span class="wsz-status">Loading site information</span></div>
       <div class="wsz-transcript" aria-live="polite"></div>
       <div class="wsz-suggestions"><button type="button" class="wsz-chip" data-ask="What services do you offer?">Services</button><button type="button" class="wsz-chip" data-ask="Do you offer website maintenance?">Maintenance</button><button type="button" class="wsz-chip" data-ask="How do I start a project?">Start a project</button></div>
-      <form class="wsz-compose"><input class="wsz-input" aria-label="Ask a question" placeholder="Ask me about With Szara…" maxlength="240" required><button class="wsz-send" type="submit">Ask →</button></form>
+      <form class="wsz-compose"><input class="wsz-input" aria-label="Ask a question" placeholder="Ask about SZARA" maxlength="240" required><button class="wsz-send" type="submit">Send</button></form>
       <div class="wsz-note">Automated site guide. For a quote or project-specific advice, contact Harry directly.</div>
     </section>`;
   document.body.appendChild(root);
@@ -177,7 +177,7 @@
   voiceButton.addEventListener('click',()=>{
     voiceEnabled=!voiceEnabled;
     voiceButton.setAttribute('aria-pressed',String(voiceEnabled));
-    voiceButton.textContent=voiceEnabled?'🔊':'🔇';
+    voiceButton.textContent=voiceEnabled?'Sound on':'Sound';
     voiceButton.title=voiceEnabled?'Mute SZARVIS':'Hear SZARVIS (tap to enable)';
     voiceButton.setAttribute('aria-label',voiceButton.title);
     if(voiceEnabled){
@@ -208,7 +208,7 @@
       const state=res.ok?await res.json():null;
       aiAvailable=state?.ready===true;
     }catch{aiAvailable=false;}
-    modeLabel.textContent='SITE GUIDE · TAP 🔊 FOR VOICE';
+    modeLabel.textContent='SZARA site guide';
   }
   let at = { x: Math.min(30, innerWidth*.05), y: innerHeight - 165 };
   function setStatus(s){status.textContent=s;}
@@ -328,7 +328,7 @@
   function appendMessage(text,user=false,source=''){
     const item=document.createElement('div');item.className='wsz-msg'+(user?' wsz-user':'');item.textContent=text;
     if(source && allowedLink(source)){
-      const a=document.createElement('a');a.href=source;a.className='wsz-link';a.textContent='View this page ↗';item.append(a);
+      const a=document.createElement('a');a.href=source;a.className='wsz-link';a.textContent='View this page';item.append(a);
     }
     transcript.append(item);transcript.scrollTop=transcript.scrollHeight;
   }
@@ -409,17 +409,17 @@
         const data=await response.json();
         if(typeof data.answer!=='string')throw Error('Invalid assistant response');
         result={answer:data.answer,source:allowedLink(data.source||'')?data.source:''};
-      }catch{aiAvailable=false;const offline=respondLocally(question);result={answer:'I could not reach the AI service. Here is what I found on the website:\n\n'+offline.answer,source:offline.source};modeLabel.textContent='SITE GUIDE · TAP 🔊 FOR VOICE';}
+      }catch{aiAvailable=false;const offline=respondLocally(question);result={answer:'The online assistant is unavailable. Here is the information from our website:\n\n'+offline.answer,source:offline.source};modeLabel.textContent='SZARA site guide';}
     }else{result=respondLocally(question);}
     appendMessage(result.answer,false,result.source);
     chatHistory.push({role:'user',content:question.trim().slice(0,420)},{role:'assistant',content:result.answer.slice(0,750)});
     if(chatHistory.length>12)chatHistory.splice(0,chatHistory.length-12);
     speakReply(result.answer);
     setStatus(`Ready · ${documents.length} page${documents.length===1?'':'s'} indexed`);
-    say('Found something for you!');inQuestion=false;
+    say('Ready');inQuestion=false;
   }
   function toggle(open){
-    panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));launcher.textContent=open?'Close assistant ✕':'●  Ask '+cfg.name+' ↗';
+    panel.hidden=!open;launcher.setAttribute('aria-expanded',String(open));launcher.setAttribute('aria-label',open?'Close assistant':'Chat with '+cfg.name);
     if(!open){launcher.focus();} if(open){checkAI();input.focus();if(transcript.children.length===0)appendMessage(`Hi! I'm ${cfg.name}. I can walk through this website, scan its sections and help you find answers. What are you looking for?`);}
   }
   // A tap on the character is a direct audio gesture: opens chat and starts voice.
