@@ -22,7 +22,7 @@
   const sleep = ms => new Promise(resolve => setTimeout(resolve, ms));
   const clamp = (n,a,b) => Math.min(b,Math.max(a,n));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const isTT = () => { if(location.pathname.startsWith('/tt/'))return true; if(!/^\/(work|insights|advice|about)(\/|$)/.test(location.pathname))return false; try{return (sessionStorage.getItem('szara-session-market')||localStorage.getItem('szara-market'))==='TT'}catch{return false} };
+  const isTT = () => { if(location.pathname.startsWith('/tt/'))return true; if(!/^\/(work|insights|advice|about)(\/|$)/.test(location.pathname))return false; try{return (sessionStorage.getItem('szara-session-market'))==='TT'}catch{return false} };
   const allowedLink = url => {
     try {
       const u = new URL(url, location.href);
@@ -341,10 +341,10 @@
       if(/repair|rescue/i.test(question))return {answer:'Website Rescue starts at TT$1,250. Scope is confirmed before work begins.',source:new URL('/tt/',location.origin).href};
       if(/care|maintenan/i.test(question))return {answer:'Essential SiteCare starts at TT$450/month. See Trinidad pricing for the other plans.',source:new URL('/tt/',location.origin).href};
       if(/tech support|computer/i.test(question))return {answer:'Remote IT support starts at TT$350/hour.',source:new URL('/tt/',location.origin).href};
-      return {answer:'Trinidad landing pages start at TT$4,500; small business websites at TT$7,500. See our Trinidad pricing or request a written quote for your requirements.',source:new URL('/tt/',location.origin).href};
+      return {answer:'Trinidad landing pages start at TT$4,500; essential websites at TT$7,500. See our Trinidad pricing or request a written quote for your requirements.',source:new URL('/tt/',location.origin).href};
     }
     if(/\b(price|prices|pricing|cost|monthly|package|subscription)\b|how much/i.test(question)){
-      if(/e.commerce|online store|pos|retail/i.test(question))return {answer:'US e-commerce projects are quoted in USD after we review your products, payment setup, delivery and integration requirements.',source:new URL('/ecommerce/',location.origin).href};
+      if(/e.commerce|online store|pos|retail/i.test(question))return {answer:'International e-commerce projects are quoted in USD after we review your products, payment setup, delivery and integration requirements.',source:new URL('/ecommerce/',location.origin).href};
       if(/website rescue|website repair|broken (form|link)|website fix/i.test(question)){return {answer:'Website Rescue starts at $199 for a defined website issue. We review access and scope before confirming a quote.',source:new URL('/quick-fixes/',location.origin).href};}
       if(/booking|enquiry setup|contact form setup/i.test(question)){return {answer:'Enquiry and Booking Setup starts at $349 for a standard agreed workflow. Extra integrations and third-party fees are scoped separately.',source:new URL('/quick-fixes/',location.origin).href};}
       if(/insight|audit|assessment/i.test(question)){return {answer:'SZARA Insight starts at $299 for up to five pages, $799 for up to 25 pages, and from $2,499 for custom assessments up to 100 pages. Remediation is separate.',source:new URL('/quick-fixes/#insight',location.origin).href};}
