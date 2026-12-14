@@ -1,0 +1,33 @@
+/* SZARA interaction craftsmanship | 2026-12-14
+   Progressive enhancement: existing content, layout and form handlers stay intact. */
+:root{--sz-craft-fast:160ms;--sz-craft-base:240ms;--sz-craft-ease:cubic-bezier(.2,.75,.25,1)}
+.card .card-action,.card .card-link,.sz-studio-nav .sz-desktop-contact,.szara-sitewide .button,.szara-relaunch .button,.sz-commerce-cta a,.sz-commerce-demo button,.sz-hero-actions a,.szx-header .szx-contact{
+ transition:background-color var(--sz-craft-fast) ease,color var(--sz-craft-fast) ease,border-color var(--sz-craft-fast) ease,translate var(--sz-craft-fast) var(--sz-craft-ease),scale var(--sz-craft-fast) var(--sz-craft-ease)
+}
+:where(.card-action,.card-link,.button,.sz-desktop-contact,.szx-contact,.sz-commerce-cta a,.sz-commerce-demo button,.sz-hero-actions a):not(:disabled):active{scale:.985;translate:0 1px}
+:where(.card-action,.card-link,.button,.sz-desktop-contact,.szx-contact,.sz-commerce-demo button):focus-visible{outline:2px solid var(--sz-accent,#306b85);outline-offset:4px}
+:where(.brief,.card-content) :is(input:not([type=hidden]):not([type=checkbox]):not([type=radio]),select,textarea){transition:border-color var(--sz-craft-fast) ease,box-shadow var(--sz-craft-fast) ease}
+:where(.brief,.card-content) :is(input:not([type=hidden]),select,textarea):focus-visible{border-color:var(--sz-accent,#306b85);outline:2px solid var(--sz-accent,#306b85);outline-offset:2px}
+:where(.brief) :is(input,textarea,select):user-invalid{border-color:#a94442;outline-color:#a94442}
+:where(.brief,.card-content) input[type=checkbox]{accent-color:var(--sz-accent,#306b85)}
+form.brief button[type=submit]:disabled{cursor:progress}
+.card .card-action svg,.card .card-link svg{transition:translate var(--sz-craft-base) var(--sz-craft-ease)}
+.sz-portfolio-grid{perspective:1000px}
+.sz-portfolio-grid .sz-portfolio-tile{transition-property:rotate,scale,transform,opacity;transition-duration:var(--sz-craft-base);transition-timing-function:var(--sz-craft-ease)}
+.sz-portfolio-tile img,.project-visual img,.sz-commerce-proof article a img{transition:scale var(--sz-craft-base) var(--sz-craft-ease),transform var(--sz-craft-base) var(--sz-craft-ease)}
+.sz-price-card,.sz-commerce-card{transition:border-color var(--sz-craft-base) ease,translate var(--sz-craft-base) var(--sz-craft-ease)}
+.sz-commerce-faq details[open]>:not(summary){animation:sz-craft-enter var(--sz-craft-base) var(--sz-craft-ease) both}
+.sz-demo-stock,[data-online],[data-counter]{font-variant-numeric:tabular-nums}
+[data-card-share-status].sz-craft-confirmed::before{content:"";display:inline-block;width:.42em;height:.76em;border:solid currentColor;border-width:0 2px 2px 0;margin:0 .65em .05em .12em;transform:rotate(45deg);transform-origin:50% 50%;animation:sz-craft-check var(--sz-craft-base) var(--sz-craft-ease) both}
+@keyframes sz-craft-enter{from{opacity:.6;translate:0 4px}to{opacity:1;translate:0 0}}
+@keyframes sz-craft-check{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@media(hover:hover) and (pointer:fine){
+ .sz-portfolio-grid .sz-portfolio-tile:hover{rotate:y 2deg;scale:1.008}
+ .sz-portfolio-tile:hover img,.project-visual:hover img,.sz-commerce-proof article a:hover img{scale:1.025}
+ .sz-price-card:hover,.sz-commerce-card:hover{translate:0 -2px;border-color:var(--sz-accent,#306b85)}
+ .card .card-action:hover svg,.card .card-link:hover svg{translate:0 -1px}
+ .szx-desktop-nav a:hover,.card-social a:hover,.sz-gallery-bottom a:hover,.text-link:hover{text-decoration-thickness:1.5px;text-underline-offset:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ .sz-portfolio-grid .sz-portfolio-tile,.sz-portfolio-tile img,.project-visual img,.sz-commerce-proof article a img,.sz-price-card,.sz-commerce-card,.card .card-action,.card .card-link,.card .card-action svg,.card .card-link svg,.sz-studio-nav .sz-desktop-contact,.szara-sitewide .button,.szara-relaunch .button,.sz-commerce-cta a,.sz-commerce-demo button,.sz-hero-actions a,.szx-header .szx-contact,.sz-commerce-faq details[open]>:not(summary),[data-card-share-status].sz-craft-confirmed::before,:where(.brief,.card-content) :is(input,select,textarea){animation:none!important;transition:none!important;rotate:none!important;scale:none!important;translate:none!important}
+}

@@ -1,3 +1,4 @@
+@import url("/assets/craft-motion.css?v=20261214-1");
 /* SZARA approved brand tokens. The homepage composition and photography are unchanged. */
 :root{--sz-brand-black:#080808;--sz-brand-blue:#0838F1;--sz-navy:#102438;--sz-accent:#306b85;--sz-accent-hover:#1b556b;--sz-ink:#15394a;--sz-muted:#526b76;--sz-line:#d9e4e7;--sz-surface:#f5f9f9;--sz-white:#fff;--sz-pale:#b9e2ef}
 body.szara-sitewide{--paper:var(--sz-white);--ink:var(--sz-ink);--white:var(--sz-white);--line:var(--sz-line);--muted:var(--sz-muted);--sage:var(--sz-surface);--orange:var(--sz-accent);--cobalt:var(--sz-accent);--lime:var(--sz-pale);--sz-rose:var(--sz-pale);--sz-rose-dark:var(--sz-accent);--sz-stone:var(--sz-muted);--sz-ivory:var(--sz-white);--sz-dark:var(--sz-navy);--szx-ink:var(--sz-ink);--szx-accent:var(--sz-accent);--szx-muted:var(--sz-muted)}
