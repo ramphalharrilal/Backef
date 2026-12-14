@@ -87,4 +87,4 @@
 })();
 
 /* Shared navigation is functional, independent of analytics consent. */
-if(!window.__szaraRegionLoaded&&!document.querySelector('script[src*="/assets/region.js"]')){const regionalScript=document.createElement('script');regionalScript.src='/assets/region.js?v=20261214-regional';document.head.append(regionalScript);}
+if(!window.__szaraRegionLoaded&&!document.querySelector('script[src*="/assets/region.js"]')){const regionalScript=document.createElement('script');regionalScript.src='/assets/region.js?v=20261214-worldwide';document.head.append(regionalScript);}
