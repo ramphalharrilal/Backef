@@ -8,7 +8,7 @@
   document.querySelectorAll('.szx-strap').forEach(el=>{if(/HOUSTON.*NATIONWIDE/i.test(el.textContent))el.textContent='HOUSTON, TEXAS · DESIGN & TECHNOLOGY | US & WORLDWIDE';});
   const path=location.pathname;
   const ttPage=path==='/tt'||path.startsWith('/tt/');
-  const entries={'/':'/tt/','/card/':'/tt/card/','/card':'/tt/card/','/ecommerce/':'/tt/ecommerce/','/ecommerce':'/tt/ecommerce/'};
+  const entries={'/':'/tt/','/card/':'/tt/card/','/card':'/tt/card/','/ecommerce/':'/tt/ecommerce/','/ecommerce':'/tt/ecommerce/','/pos/':'/tt/pos/','/pos':'/tt/pos/'};
   const shared=/^\/(work|insights|advice|about|thank-you|privacy|labs)(\/|$)/.test(path);
   const preview=new URLSearchParams(location.search).get('market')==='US';
   if(preview)write(override,'1');
@@ -23,7 +23,7 @@
   const adapt=()=>{
     if(!shared)return;
     document.querySelectorAll('.szx-strap').forEach(el=>{if(/HOUSTON|WORLDWIDE|NATIONWIDE|UNITED STATES/i.test(el.textContent))el.textContent='TRINIDAD & TOBAGO · DESIGN & TECHNOLOGY'});
-    const map={'/':'/tt/','/web-design/':'/tt/#pricing','/small-business-websites/':'/tt/#pricing','/quick-fixes/':'/tt/#pricing','/website-maintenance/':'/tt/#pricing','/business-support/':'/tt/#pricing','/remote-tech-support/':'/tt/#pricing','/nonprofit-web-design/':'/tt/#pricing','/hoa-website-design/':'/tt/#pricing','/home-care-website-design/':'/tt/#pricing','/ecommerce/':'/tt/ecommerce/','/card/':'/tt/card/','/pay/':'/tt/#contact'};
+    const map={'/':'/tt/','/web-design/':'/tt/#pricing','/small-business-websites/':'/tt/#pricing','/quick-fixes/':'/tt/#pricing','/website-maintenance/':'/tt/#pricing','/business-support/':'/tt/#pricing','/remote-tech-support/':'/tt/#pricing','/nonprofit-web-design/':'/tt/#pricing','/hoa-website-design/':'/tt/#pricing','/home-care-website-design/':'/tt/#pricing','/ecommerce/':'/tt/ecommerce/','/pos/':'/tt/pos/','/card/':'/tt/card/','/pay/':'/tt/#contact'};
     document.querySelectorAll('a[href]:not([data-sz-region])').forEach(a=>{
       const u=new URL(a.href,location.href);
       if(u.protocol==='tel:'&&u.pathname==='+12819498261'){a.href='tel:+18687525635';a.textContent=a.textContent.replace(/\+?1?\s*\(?281\)?[- .]?949[- .]?8261/,'+1 (868) 752-5635');return}
