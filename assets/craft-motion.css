@@ -46,7 +46,7 @@ body.szara-relaunch .sz-panorama .sz-panorama-glaze,body.szara-relaunch[data-hou
 body.szara-relaunch.sz-tt-photo .sz-panorama .sz-photo-night{object-position:55% 50%}
 @media(max-width:760px){
  body.szara-relaunch .sz-panorama .sz-mission-scene{display:block!important;opacity:1}
- body.szara-relaunch .sz-panorama .sz-houston-live-sky{display:none!important}
+ body.szara-relaunch[data-houston-time="night"] .sz-panorama .sz-houston-live-sky[data-ready="true"]{display:block;visibility:visible;opacity:1}
  body.szara-relaunch .sz-panorama .sz-panorama-copy h1{font-size:clamp(29px,7.4vw,43px)!important;line-height:1.12!important}
  body.szara-relaunch .sz-panorama .sz-panorama-copy>p:not(.sz-hero-kicker):not(.sz-founder-note){font-size:15px;line-height:1.5}
 }
