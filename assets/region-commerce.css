@@ -33,3 +33,6 @@ body.szara-relaunch .sz-commerce-price{font:600 clamp(20px,2.3vw,27px)/1.25 Aria
 .sz-commerce-faq summary{font:600 18px/1.4 Arial,sans-serif;cursor:pointer}
 body.szara-relaunch .sz-commerce-foot{padding:30px 0;background:#102438;color:#e7f1f4}
 @media(max-width:760px){.sz-commerce-lede,.sz-commerce-demo,.sz-commerce-proof{grid-template-columns:1fr}.sz-commerce-demo>div+div{border-left:0;border-top:1px solid #d9e4e7}body.szara-relaunch .sz-commerce-card{grid-template-columns:1fr;gap:8px}body.szara-relaunch .sz-commerce-hero h1{font-size:clamp(40px,10vw,62px)}}
+
+/* A single pricing section per homepage. Keep long service labels and prices readable on small screens. */
+.sz-services-pricing-link{margin:32px 0 0;color:#173746}.sz-regional-grid dt{min-width:0;overflow-wrap:break-word}.sz-regional-grid dt a{color:inherit;text-decoration:underline;text-underline-offset:3px}.sz-regional-grid dd{flex:0 0 auto}.sz-regional-prices{scroll-margin-top:96px}@media(max-width:480px){.sz-regional-grid article{padding:18px}.sz-regional-grid dl div{gap:10px}.sz-regional-grid dd{font-size:14px}.sz-regional-grid dt{font-size:14px}.sz-services-pricing-link{margin-top:20px}}
