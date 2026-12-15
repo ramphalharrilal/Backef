@@ -31,3 +31,48 @@ form.brief button[type=submit]:disabled{cursor:progress}
 @media(prefers-reduced-motion:reduce){
  .sz-portfolio-grid .sz-portfolio-tile,.sz-portfolio-tile img,.project-visual img,.sz-commerce-proof article a img,.sz-price-card,.sz-commerce-card,.card .card-action,.card .card-link,.card .card-action svg,.card .card-link svg,.sz-studio-nav .sz-desktop-contact,.szara-sitewide .button,.szara-relaunch .button,.sz-commerce-cta a,.sz-commerce-demo button,.sz-hero-actions a,.szx-header .szx-contact,.sz-commerce-faq details[open]>:not(summary),[data-card-share-status].sz-craft-confirmed::before,:where(.brief,.card-content) :is(input,select,textarea){animation:none!important;transition:none!important;rotate:none!important;scale:none!important;translate:none!important}
 }
+
+/* Interaction polish: no looping decoration, and no movement on touch-only controls. */
+.sz-craft-link{transition:color 160ms ease,text-decoration-color 160ms ease}
+.sz-craft-link::after{content:"";display:inline-block;width:.48em;height:.48em;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;transform:rotate(45deg);margin-left:.55em;transition:translate 180ms var(--sz-craft-ease)}
+@media(hover:hover) and (pointer:fine){.sz-craft-link:hover::after{translate:3px 0}.sz-expertise-item:focus-within .sz-expertise-icon,.sz-expertise-item:hover .sz-expertise-icon{color:#215d76;transform:translateY(-2px)}}
+.sz-expertise-icon{transition:transform 180ms var(--sz-craft-ease),color 180ms ease}
+body.szara-relaunch .sz-expertise-item{min-width:0}
+body.szara-relaunch .sz-expertise-item p{color:#526870}
+body.szara-relaunch .sz-panorama .sz-mission-scene{opacity:.35}
+body.szara-relaunch .sz-panorama .sz-houston-live-sky{opacity:.75}
+body.szara-relaunch .sz-panorama .sz-panorama-copy>p:not(.sz-hero-kicker):not(.sz-founder-note){max-width:31rem}
+body.szara-relaunch .sz-panorama .sz-panorama-glaze,body.szara-relaunch[data-houston-time="night"] .sz-panorama .sz-panorama-glaze{background:linear-gradient(180deg,transparent 0%,rgba(6,24,36,.08) 30%,rgba(6,24,36,.48) 56%,rgba(6,24,36,.94) 100%)}
+body.szara-relaunch.sz-tt-photo .sz-panorama .sz-photo-night{object-position:55% 50%}
+@media(max-width:760px){
+ body.szara-relaunch .sz-panorama .sz-mission-scene,body.szara-relaunch .sz-panorama .sz-houston-live-sky{display:none!important}
+ body.szara-relaunch .sz-panorama .sz-panorama-copy h1{font-size:clamp(29px,7.4vw,43px)!important;line-height:1.12!important}
+ body.szara-relaunch .sz-panorama .sz-panorama-copy>p:not(.sz-hero-kicker):not(.sz-founder-note){font-size:15px;line-height:1.5}
+}
+.sz-commerce-faq summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.sz-commerce-faq summary::-webkit-details-marker{display:none}
+.sz-commerce-faq summary::after{content:"";width:.65em;height:.65em;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);transition:transform 180ms var(--sz-craft-ease);flex:none;margin-right:4px}
+.sz-commerce-faq details[open] summary::after{transform:rotate(225deg)}
+.sz-barcode-demo{margin:28px 0;border:1px solid #d5e2e7;background:#f8fafb;padding:clamp(18px,4vw,32px);max-width:100%;color:#173746}
+.sz-barcode-demo[hidden]{display:none}
+.sz-barcode-demo h3{font:400 25px/1.25 Georgia,serif;margin:0 0 12px}
+.sz-barcode-demo label{display:block;font-weight:700;margin:12px 0 6px}
+.sz-barcode-demo .sz-scan-row{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+.sz-barcode-demo input{flex:1 1 140px;min-width:0;max-width:100%;padding:12px;border:1px solid #8da9b4;background:white;color:#173746;border-radius:0;font:inherit}
+.sz-barcode-demo button{padding:11px 15px;background:#306b85;border:1px solid #306b85;color:white;font:600 14px Arial,sans-serif;cursor:pointer;transition:background 160ms ease,transform 160ms ease}
+.sz-barcode-demo button:active{transform:translateY(1px)}
+.sz-barcode-demo button[data-scan-sample],.sz-barcode-demo button[data-scan-clear]{background:transparent;color:#173746}
+.sz-barcode-demo .sz-scan-examples{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.sz-barcode-demo button:hover{border-color:#173746}
+.sz-barcode-demo button:focus-visible,.sz-barcode-demo input:focus-visible{outline:2px solid #306b85;outline-offset:3px}
+.sz-scan-result{border-top:1px solid #d5e2e7;padding-top:16px;margin-top:16px;min-height:74px}
+.sz-scan-result strong{display:block;margin-bottom:4px}
+.sz-scan-result[data-state="found"] strong,.sz-scan-result[data-state="saved"] strong{color:#27664c}
+.sz-scan-result[data-state="error"] strong{color:#963d36}
+.sz-barcode-demo [data-add-product]{margin-top:14px}
+.sz-barcode-demo [data-add-product][hidden]{display:none}
+.sz-barcode-demo [data-add-product] input{display:block;width:100%;max-width:440px;margin-bottom:10px}
+.sz-barcode-demo small{display:block;margin-top:14px;color:#526870}
+.sz-status-check::before{content:"";display:inline-block;width:.45em;height:.75em;border:solid currentColor;border-width:0 2px 2px 0;margin-right:.65em;transform:rotate(45deg);animation:sz-craft-check 240ms ease both}
+.sz-barcode-demo [aria-invalid="true"]{border-color:#963d36}
+@media(prefers-reduced-motion:reduce){.sz-craft-link::after,.sz-expertise-icon,.sz-commerce-faq summary::after,.sz-barcode-demo button,.sz-status-check::before{transition:none!important;animation:none!important}.sz-craft-link:hover::after,.sz-expertise-item:hover .sz-expertise-icon,.sz-barcode-demo button:active{translate:none!important;transform:none!important}body.szara-relaunch .sz-panorama .sz-mission-scene{display:none!important}}
