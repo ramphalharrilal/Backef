@@ -182,3 +182,6 @@ body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] [d
   .sz-editorial-home .sz-client-marks li:nth-child(5){border-left:0}
   .sz-editorial-home .sz-client-beyond svg{width:1.62rem;height:1.62rem}
 }
+
+/* Original supplied Dream House mark; no flyer or browser chrome is shown. */
+.sz-editorial-home .sz-client-marks img.sz-client-dreamhouse{width:5.7rem;max-width:100%;filter:none;mix-blend-mode:normal;clip-path:polygon(15.0% 4.8%,27.8% 5.2%,28.2% 16.4%,35.6% 10.0%,58.6% 31.5%,68.4% 23.6%,84.0% 38.8%,81.4% 53.9%,84.2% 55.8%,87.8% 58.2%,91.0% 58.2%,93.8% 60.6%,95.6% 63.6%,96.0% 69.1%,93.8% 72.7%,92.8% 76.4%,90.6% 79.7%,87.0% 80.3%,81.0% 77.0%,80.8% 93.9%,15.4% 94.8%,15.8% 75.2%,10.8% 78.8%,6.6% 78.2%,4.4% 73.3%,2.6% 68.5%,2.8% 63.6%,5.8% 59.4%,10.2% 58.2%,14.6% 55.5%,14.6% 34.5%,10.4% 37.9%,10.2% 29.7%,14.8% 23.3%)}
