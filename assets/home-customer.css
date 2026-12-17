@@ -20,3 +20,48 @@
 @media(max-width:720px){.sz-customer-pair,.sz-web-packages{grid-template-columns:1fr}.sz-customer-proof img{max-height:195px}}
 .sz-customer-pos-figure{margin:0;max-width:440px;justify-self:start}
 .sz-customer-pos-figure figcaption{font-size:.8rem;color:#43606b;margin-top:7px}
+
+/* Opening scene only: the skyline leads; service details start below it. */
+body.szara-relaunch .sz-panorama[data-houston-scene="hero"] .sz-panorama-copy{
+  left:auto!important;
+  right:clamp(3rem,8.5%,11rem)!important;
+  bottom:20%;
+  width:min(29rem,44%);
+  text-align:center;
+}
+body.szara-relaunch .sz-panorama[data-houston-scene="hero"] .sz-hero-kicker{
+  margin:0 0 .85rem;
+  font-size:.7rem;
+  letter-spacing:.19em;
+}
+body.szara-relaunch .sz-panorama[data-houston-scene="hero"] .sz-panorama-copy h1{
+  font-size:clamp(1.85rem,2.8vw,2.7rem)!important;
+  line-height:1.12!important;
+  text-align:center;
+  margin:0 0 1rem!important;
+}
+body.szara-relaunch .sz-panorama[data-houston-scene="hero"] .sz-hero-actions{justify-content:center}
+body.szara-relaunch .sz-panorama[data-houston-scene="hero"] .sz-hero-discover{
+  color:#fff;
+  background:#102d3f;
+  border-color:#f0f7fb;
+  padding:.64rem 1rem;
+}
+body.szara-relaunch .sz-panorama[data-houston-scene="hero"] .sz-hero-discover:is(:hover,:focus-visible){color:#102d3f;background:#fff}
+body.szara-relaunch .sz-panorama[data-houston-scene="hero"] [data-sz-live-constellations] text{opacity:.66}
+@media(min-width:721px){
+  body.szara-relaunch .sz-panorama[data-houston-scene="hero"] .sz-panorama-glaze,
+  body.szara-relaunch[data-houston-time="night"] .sz-panorama[data-houston-scene="hero"] .sz-panorama-glaze{
+    background:
+      radial-gradient(ellipse at 75% 69%,rgba(5,19,30,.9) 0,rgba(5,19,30,.72) 22%,transparent 54%),
+      linear-gradient(0deg,rgba(5,20,27,.62),transparent 58%);
+  }
+}
+@media(max-width:720px){
+  body.szara-relaunch .sz-panorama[data-houston-scene="hero"] .sz-panorama-copy{
+    left:7%!important;right:7%!important;top:auto;bottom:9%;width:86%;max-width:none;
+  }
+  body.szara-relaunch .sz-panorama[data-houston-scene="hero"] .sz-panorama-copy h1{
+    font-size:clamp(1.85rem,7.2vw,2.45rem)!important;
+  }
+}
