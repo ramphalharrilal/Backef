@@ -1,0 +1,17 @@
+/* These inner pages have more navigation items than fit at tablet widths.
+   Switch to their existing, fully linked menu before the contact button clips. */
+@media (721px <= width <= 940px) {
+  .szx-header .szx-desktop-nav,
+  .szx-header .szx-header-inner > .szx-contact { display:none; }
+  .szx-header .szx-mobile { display:block; }
+  .szx-header .szx-header-inner { min-height:78px; }
+}
+
+/* The Trinidad edition has a legacy dark contact background declared important.
+   Match the light editorial surface and restore readable text and links. */
+body.szara-relaunch.sz-editorial-home section#contact.contact {
+  background:#eef4f5!important;
+  color:#153746;
+}
+body.szara-relaunch.sz-editorial-home section#contact.contact .contact-grid > div :is(h2,p) { color:#153746; }
+body.szara-relaunch.sz-editorial-home section#contact.contact .contact-grid > div a { color:#22556c; }
