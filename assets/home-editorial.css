@@ -92,3 +92,39 @@ body.szara-relaunch.sz-editorial-home #contact .brief{padding:clamp(1.15rem,3vw,
 .sz-editorial-home #pricing{background:var(--ed-paper)}
 .sz-editorial-home .sz-client-portfolio{text-align:center;margin:clamp(1rem,2.2vw,1.7rem) 0 0}
 .sz-editorial-home .sz-client-portfolio a{color:#24596a;display:inline-flex;align-items:center;min-height:44px}
+
+/* Composition pass: leave the skyline unobstructed and keep motion secondary. */
+body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] .sz-mission-ship{
+  width:clamp(43px,4.8vw,65px);opacity:.86;
+  filter:drop-shadow(0 2px 5px #061d32a8);
+}
+body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] .sz-mission-track{opacity:.16!important}
+body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] .sz-mission-progress{opacity:.39!important}
+body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] [data-sz-live-constellations]{opacity:.85}
+@media(min-width:721px){
+  body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] .sz-panorama-copy{
+    top:13%;right:8%!important;width:min(28rem,42%);
+  }
+  body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] .sz-panorama-copy h1{
+    font-size:clamp(1.85rem,2.65vw,2.5rem)!important;margin-bottom:.7rem!important;
+  }
+  body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] .sz-hero-kicker{
+    margin-bottom:.6rem;
+  }
+  body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] .sz-panorama-glaze{
+    background:linear-gradient(0deg,#061c2a36,transparent 57%);
+  }
+  body.szara-relaunch.sz-editorial-home:not([data-houston-time="night"]) .sz-panorama[data-houston-scene="hero"] .sz-panorama-glaze{
+    background:radial-gradient(ellipse at 76% 19%,#e6eff5e6 0%,#e6eff56e 31%,transparent 60%),linear-gradient(0deg,#061c2a36,transparent 57%);
+  }
+  body.szara-relaunch.sz-editorial-home:not([data-houston-time="night"]) .sz-panorama[data-houston-scene="hero"] .sz-panorama-copy :is(h1,.sz-hero-kicker){
+    color:#153746;text-shadow:none;
+  }
+  body.szara-relaunch.sz-editorial-home[data-houston-time="night"] .sz-panorama[data-houston-scene="hero"] .sz-panorama-glaze{
+    background:radial-gradient(ellipse at 78% 19%,#061825ba 0%,#06182575 31%,transparent 60%),linear-gradient(0deg,#061c2a4d,transparent 57%);
+  }
+  body.szara-relaunch.sz-editorial-home .sz-panorama[data-houston-scene="hero"] [data-sz-live-constellations]{
+    -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 46%,transparent 69%);
+    mask-image:linear-gradient(90deg,#000 0%,#000 46%,transparent 69%);
+  }
+}
