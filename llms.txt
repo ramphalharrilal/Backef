@@ -1,0 +1,53 @@
+# SZARA (With SZARA)
+
+> SZARA is an independent design and technology studio serving individuals, businesses of all sizes, nonprofit organizations and community associations in the United States, Trinidad and Tobago, and internationally. Services include website design and repair, e-commerce, website maintenance and security, search visibility, remote IT support, retail point-of-sale and inventory tools, and business operations support.
+
+Base URL: https://withszara.com/
+
+SZARA is run by Ramphal Harrilal. Its US and international edition is at the root of this website; its Trinidad and Tobago edition is under /tt/. Use the relevant edition for regional pricing and contact information. Published prices are starting prices; final scope, fees and third-party costs are confirmed in a written quote before work begins.
+
+## United States and international services
+- [Home](https://withszara.com/): Overview of services and contact options.
+- [Website design](https://withszara.com/web-design/): New websites and redesigns.
+- [E-commerce](https://withszara.com/ecommerce/): Online stores and shopping workflows.
+- [Website maintenance](https://withszara.com/website-maintenance/): Ongoing upkeep, updates, performance and security checks.
+- [Quick fixes](https://withszara.com/quick-fixes/): Focused website repairs, including broken forms and mobile usability.
+- [Remote IT support](https://withszara.com/remote-tech-support/): Computer, email and software troubleshooting.
+- [Business support](https://withszara.com/business-support/): Business tools and digital workflows.
+- [Business operations](https://withszara.com/business-operations/): Document preparation, board minutes, inventory cleanup and paperless workflows.
+- [SZARA POS](https://withszara.com/pos/): Windows point-of-sale and inventory application for compatible equipment.
+- [HOA website design](https://withszara.com/hoa-website-design/): Websites for homeowners associations.
+- [Nonprofit website design](https://withszara.com/nonprofit-web-design/): Websites for nonprofit organizations.
+- [Home care website design](https://withszara.com/home-care-website-design/): Websites for home care businesses.
+
+## Trinidad and Tobago services
+- [Trinidad and Tobago home](https://withszara.com/tt/): Regional service overview and contact options.
+- [Website design](https://withszara.com/tt/web-design/): Website packages for Trinidad and Tobago.
+- [E-commerce](https://withszara.com/tt/ecommerce/): Online stores for local businesses.
+- [POS and inventory](https://withszara.com/tt/pos/): Retail checkout and stock management.
+- [Business operations](https://withszara.com/tt/business-operations/): Documentation and paperless business workflows.
+- [Trinidad and Tobago pricing](https://withszara.com/tt/pricing/): Starting prices in TTD.
+
+## Portfolio and company information
+- [About SZARA](https://withszara.com/about/): Company, services and quotation process.
+- [Selected work](https://withszara.com/work/): Client projects and examples.
+- [Kenswick Meadows Community Association](https://withszara.com/work/kenswick-meadows/): HOA website work in Humble, Texas.
+- [Gaining Ground Youth Services](https://withszara.com/work/gaining-ground-youth-services/): Nonprofit website work.
+- [On Tyme Transportation](https://withszara.com/work/on-tyme-transportation/): Transportation services website.
+- [Tru Luv Home & Sitters](https://withszara.com/work/tru-luv-home-sitters/): Home care services website.
+
+## Helpful resources
+- [How much does a small business website cost?](https://withszara.com/advice/small-business-website-cost/): Website budgeting.
+- [Website maintenance cost](https://withszara.com/advice/website-maintenance-cost/): Ongoing website care.
+- [Why a website is not generating leads](https://withszara.com/insights/why-website-not-generating-leads/): Common visibility and conversion issues.
+- [How to audit a website](https://withszara.com/insights/how-to-audit-your-website/): Website review guidance.
+- [HOA website maintenance and security](https://withszara.com/insights/hoa-website-maintenance-security/): Guidance for community associations.
+- [Trinidad website budget](https://withszara.com/insights/trinidad-website-budget-5000/): Local website budgeting.
+- [Insights](https://withszara.com/insights/): More practical technology and business articles.
+
+## Contact
+- [US and international contact card](https://withszara.com/card/): +1 281 949 8261.
+- [Trinidad and Tobago contact card](https://withszara.com/tt/card/): +1 868 752 5635 (phone and WhatsApp).
+- Email: hello@withszara.com
+- [Privacy policy](https://withszara.com/privacy/)
+- [XML sitemap](https://withszara.com/sitemap.xml): Full list of public pages.
